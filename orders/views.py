@@ -80,4 +80,5 @@ def delete_order(request, pk):
         return Response({"error": "Order not found"}, status=404)
 
     order.delete()
-    return Response({"message": "Order deleted"})
+    return Response({"message": "Order deleted"}) 
+
