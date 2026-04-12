@@ -1,78 +1,112 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
 
 const Navbar = () => {
   const { isAuthenticated, logout } = useAuth()
   const navigate = useNavigate()
+  const [query, setQuery] = useState('')
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const handleLogout = () => {
     logout()
     navigate('/')
   }
 
+  const handleSearch = (event) => {
+    event.preventDefault()
+    const value = query.trim()
+    navigate(value ? `/books?search=${encodeURIComponent(value)}` : '/books')
+    setMenuOpen(false)
+  }
+
   return (
-    <nav className="bg-white shadow-lg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex">
-            <Link to="/" className="flex items-center px-2 py-2 text-xl font-bold text-blue-600">
-              📚 Book Store
-            </Link>
-            <div className="hidden sm:ml-6 sm:flex sm:space-x-8">
-              <Link
-                to="/books"
-                className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-blue-600"
-              >
-                Books
+    <motion.header
+      className="site-header"
+      initial={{ y: -18, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
+    >
+      <div className="nav-top">
+        <Link to="/" className="brand" aria-label="Book Store home">
+          <span className="brand-mark" aria-hidden="true">B</span>
+          <span className="brand-copy">
+            <strong>Book Store</strong>
+            <small>Read more. Spend less.</small>
+          </span>
+        </Link>
+
+        <form className="nav-search" onSubmit={handleSearch} role="search">
+          <label className="sr-only" htmlFor="global-search">Search books</label>
+          <span className="nav-search-icon" aria-hidden="true">Search</span>
+          <select aria-label="Search category" className="search-select">
+            <option>All</option>
+            <option>Fiction</option>
+            <option>Non-fiction</option>
+            <option>Academic</option>
+          </select>
+          <input
+            id="global-search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search by title, author, or ISBN"
+            autoComplete="off"
+          />
+          <motion.button type="submit" aria-label="Search" whileTap={{ scale: 0.96 }}>Search</motion.button>
+        </form>
+
+        <div className="nav-actions">
+          {isAuthenticated ? (
+            <>
+              <Link to="/orders" className="nav-account">
+                <span>Hello, reader</span>
+                <strong>Orders</strong>
               </Link>
-              {isAuthenticated && (
-                <>
-                  <Link
-                    to="/cart"
-                    className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-blue-600"
-                  >
-                    Cart
-                  </Link>
-                  <Link
-                    to="/orders"
-                    className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900 hover:text-blue-600"
-                  >
-                    My Orders
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-          <div className="flex items-center">
-            {isAuthenticated ? (
-              <button
-                onClick={handleLogout}
-                className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700"
-              >
+              <Link to="/cart" className="cart-link" aria-label="Open cart">
+                <span className="cart-icon" aria-hidden="true">Cart</span>
+              </Link>
+              <motion.button onClick={handleLogout} className="nav-button danger" whileTap={{ scale: 0.96 }}>
                 Logout
-              </button>
-            ) : (
-              <div className="flex space-x-4">
-                <Link
-                  to="/login"
-                  className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-blue-600"
-                >
-                  Login
-                </Link>
-                <Link
-                  to="/signup"
-                  className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700"
-                >
-                  Sign Up
-                </Link>
-              </div>
-            )}
-          </div>
+              </motion.button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="nav-account">
+                <span>Hello, sign in</span>
+                <strong>Account</strong>
+              </Link>
+              <Link to="/signup" className="nav-button">
+                Sign Up
+              </Link>
+            </>
+          )}
+
+          <button
+            className="mobile-menu-button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-label="Toggle menu"
+          >
+            Menu
+          </button>
         </div>
       </div>
-    </nav>
+
+      <nav className={`nav-bottom ${menuOpen ? 'open' : ''}`} aria-label="Primary">
+        <NavLink to="/books" onClick={() => setMenuOpen(false)}>Books</NavLink>
+        <NavLink to="/books?category=fiction" onClick={() => setMenuOpen(false)}>Fiction</NavLink>
+        <NavLink to="/books?category=non-fiction" onClick={() => setMenuOpen(false)}>Non-Fiction</NavLink>
+        <NavLink to="/books?category=academic" onClick={() => setMenuOpen(false)}>Academic</NavLink>
+        {isAuthenticated && (
+          <>
+            <NavLink to="/cart" onClick={() => setMenuOpen(false)}>Cart</NavLink>
+            <NavLink to="/orders" onClick={() => setMenuOpen(false)}>My Orders</NavLink>
+          </>
+        )}
+      </nav>
+    </motion.header>
   )
 }
 
 export default Navbar
-
