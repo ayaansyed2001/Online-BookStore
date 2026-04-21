@@ -56,7 +56,7 @@ function OrderDetail() {
             <span className={getStatusColor(order.status)}>
               {order.status}
             </span>
-            <p className="order-total-large">Total: ${order.total_price}</p>
+            <p className="order-total-large">Total: ₹{order.total_price}</p>
           </div>
         </div>
 
@@ -71,8 +71,8 @@ function OrderDetail() {
                   <p className="item-quantity">Quantity: {item.quantity}</p>
                 </div>
                 <div className="item-price-info">
-                  <p>${item.price} each</p>
-                  <p className="item-total">${itemTotal.toFixed(2)}</p>
+                  <p>₹{item.price} each</p>
+                  <p className="item-total">₹{itemTotal.toFixed(2)}</p>
                 </div>
               </div>
             )

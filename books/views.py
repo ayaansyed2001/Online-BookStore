@@ -24,11 +24,11 @@ def book_list_create(request):
         if max_price:
             books = books.filter(price__lte=max_price)
 
-        serializer = BookSerializer(books, many=True)
+        serializer = BookSerializer(books, many=True, context={'request': request})
         return Response(serializer.data)
 
     if request.method == 'POST':
-        serializer = BookSerializer(data=request.data)
+        serializer = BookSerializer(data=request.data, context={'request': request})
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -43,11 +43,11 @@ def book_detail(request, pk):
         return Response({"error": "Book not found"}, status=404)
 
     if request.method == 'GET':
-        serializer = BookSerializer(book)
+        serializer = BookSerializer(book, context={'request': request})
         return Response(serializer.data)
 
     if request.method == 'PUT':
-        serializer = BookSerializer(book, data=request.data)
+        serializer = BookSerializer(book, data=request.data, context={'request': request})
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)

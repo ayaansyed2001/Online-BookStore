@@ -329,7 +329,7 @@ function Books() {
                           <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
                           <strong>{ratingValue}</strong>
                         </div>
-                        <p className="book-price">${book.price}</p>
+                        <p className="book-price">₹{book.price}</p>
                         <motion.button
                           className={`add-cart-btn ${addingId === book.id ? 'is-adding' : ''}`}
                           onClick={(event) => handleAddToCart(event, book.id)}

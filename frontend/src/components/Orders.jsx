@@ -61,7 +61,7 @@ function Orders() {
                   <span className={getStatusColor(order.status)}>
                     {order.status}
                   </span>
-                  <p className="order-total">${order.total_price}</p>
+                  <p className="order-total">₹{order.total_price}</p>
                 </div>
               </div>
               
@@ -70,7 +70,7 @@ function Orders() {
                 <ul>
                   {order.items.map((item, index) => (
                     <li key={index}>
-                      {item.book_title} - Qty: {item.quantity} - ${item.price} each
+                      {item.book_title} - Qty: {item.quantity} - ₹{item.price} each
                     </li>
                   ))}
                 </ul>

@@ -104,7 +104,7 @@ function BookDetail() {
             <small>Verified reader rating</small>
           </div>
           <span className="book-category">{book.category}</span>
-          <p className="book-price-large">${book.price}</p>
+          <p className="book-price-large">₹{book.price}</p>
 
           <div className="delivery-strip">
             <strong>Free delivery</strong>

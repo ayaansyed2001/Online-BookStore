@@ -21,19 +21,20 @@ def signup(request):
 
 @api_view(['POST'])
 def login(request):
-    email = request.data.get('email')
+    email = (request.data.get('email') or '').strip().lower()
     password = request.data.get('password')
     if not email or not password:
         return Response({
             "error": "Email and password are required"
         }, status=status.HTTP_400_BAD_REQUEST)
-    try:
-        user = User.objects.get(email=email)
-    except User.DoesNotExist:
+    users = User.objects.filter(email__iexact=email).order_by('id')
+    if not users.exists():
         return Response({
             "error": "Invalid email or password"
         }, status=status.HTTP_401_UNAUTHORIZED)
-    if not user.check_password(password):
+
+    user = next((candidate for candidate in users if candidate.check_password(password)), None)
+    if user is None:
         return Response({
             "error": "Invalid email or password"
         }, status=status.HTTP_401_UNAUTHORIZED)

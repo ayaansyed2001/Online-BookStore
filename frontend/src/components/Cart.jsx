@@ -122,7 +122,7 @@ function Cart() {
 
                 <div className="cart-item-info">
                   <h3>{item.book_title}</h3>
-                  <p>${item.book_price} each</p>
+                  <p>₹{item.book_price} each</p>
                   <motion.button
                     onClick={() => removeItem(item.id)}
                     className="remove-btn"
@@ -156,7 +156,7 @@ function Cart() {
 
                 <div className="cart-item-total">
                   <span>Item total</span>
-                  <p className="item-total-price">${item.total_price}</p>
+                  <p className="item-total-price">₹{item.total_price}</p>
                 </div>
               </motion.article>
             ))}
@@ -198,7 +198,7 @@ function Cart() {
             </div>
             <div className="summary-row total-row">
               <span>Total</span>
-              <span className="total-price">${total}</span>
+              <span className="total-price">₹{total}</span>
             </div>
             <motion.button onClick={placeOrder} className="btn-primary btn-full" whileTap={{ scale: 0.96 }}>
               Place Order
